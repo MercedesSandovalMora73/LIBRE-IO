@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#FFD700">
+<title>LIBRE IO - Lo Opuesto a Meta</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:#fffef5;color:#140f2d;min-height:100vh;padding:16px;display:flex;justify-content:center}
+.container{width:100%;max-width:480px;display:flex;flex-direction:column;gap:16px}
+header{text-align:center;background:#140f2d;color:#FFD700;padding:22px;border-radius:28px;border:2px solid #FFD700;box-shadow:0 0 25px rgba(255,215,0,.5)}
+header h1{font-size:28px;letter-spacing:2px}
+header p{font-size:12px;margin-top:6px;color:#fff;opacity:.85}
+.vs{display:flex;gap:10px}
+.vs div{flex:1;padding:14px;border-radius:20px;font-size:12px;line-height:1.5}
+.meta{background:#fee;color:#900;border:1px solid #f99}
+.libre{background:#eafff3;color:#0a5a30;border:1px solid #7fe3a8}
+.vs b{display:block;font-size:14px;margin-bottom:6px}
+.card{background:#fff;border:2px solid #FFD700;border-radius:24px;padding:16px;box-shadow:0 4px 15px rgba(0,0,0,.08)}
+textarea{width:100%;border:1.5px solid #FFD700;border-radius:16px;padding:12px;font-size:15px;outline:none;resize:none;min-height:70px}
+.btn{width:100%;margin-top:10px;padding:14px;border-radius:999px;border:0;background:#140f2d;color:#FFD700;font-weight:900;cursor:pointer;font-size:15px}
+.btn-gold{background:linear-gradient(135deg,#FFD700,#f5a623);color:#140f2d}
+.post{background:#fff;border:1px solid #eee;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.post-top{display:flex;justify-content:space-between;font-size:12px;color:#888}
+.post b{color:#140f2d}
+.badge{display:inline-block;background:#140f2d;color:#FFD700;padding:3px 10px;border-radius:999px;font-size:10px}
+.footer{text-align:center;font-size:11px;color:#888;padding:10px}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<div style="font-size:48px">🕊️</div>
+<h1>LIBRE IO</h1>
+<p>LO OPUESTO A META • TU RED, TUS REGLAS</p>
+<div style="margin-top:10px"><span class="badge">SIN ANUNCIOS</span> <span class="badge">SIN RASTREO</span> <span class="badge">SIN ALGORITMO</span></div>
+</header>
+
+<div class="vs">
+<div class="meta"><b>❌ META HACE:</b>• Te espía<br>• Te vende anuncios<br>• Te oculta lo que quieres ver<br>• Tus datos son de ellos</div>
+<div class="libre"><b>✅ LIBRE IO HACE:</b>• Nada te espía<br>• Cero anuncios<br>• Todo en orden, sin algoritmo<br>• Tus datos son solo tuyos</div>
+</div>
+
+<div class="card">
+<b>✍️ ¿Qué quieres compartir hoy, Mercedes?</b>
+<textarea id="texto" placeholder="Escribe algo libre, sin miedo, sin algoritmo..."></textarea>
+<button class="btn btn-gold" onclick="publicar()">🕊️ PUBLICAR LIBRE</button>
+<button class="btn" onclick="borrarTodo()">🧹 BORRAR TODO MI HISTORIAL - NADIE LO GUARDA</button>
+</div>
+
+<div id="muro"></div>
+
+<div class="footer">LIBRE IO v1.0 • Creado por Mercedes Sandoval Mora • Todo se guarda SOLO en tu celular, nunca sale a internet • 2026</div>
+</div>
+
+<script>
+let posts = JSON.parse(localStorage.getItem('libreio') || '[]');
+function pintar(){
+  const muro = document.getElementById('muro');
+  if(posts.length===0){
+    muro.innerHTML = `<div class="card" style="text-align:center;color:#888">Aún no hay nada.<br><b style="color:#140f2d">Tú eres la primera en publicar libre.</b><br>Sin likes falsos, sin vistas, solo verdad.</div>`;
+    return;
+  }
+  muro.innerHTML = posts.map((p,i)=>`
+    <div class="post">
+      <div class="post-top"><b>👑 Mercedes Sandoval Mora</b><span>${p.fecha}</span></div>
+      <div style="font-size:15px;line-height:1.5">${p.texto}</div>
+      <div><span class="badge">🔒 SOLO EN TU CELULAR</span> <span class="badge">❌ SIN ANUNCIOS</span></div>
+      <button onclick="borrarUno(${i})" style="border:0;background:none;color:#c00;font-size:12px;text-align:left;cursor:pointer">Eliminar esta publicación</button>
+    </div>`).join('');
+}
+function publicar(){
+  const t = document.getElementById('texto').value.trim();
+  if(!t) return alert('Escribe algo primero, mi reina libre');
+  posts.unshift({texto:t, fecha:new Date().toLocaleString()});
+  localStorage.setItem('libreio', JSON.stringify(posts));
+  document.getElementById('texto').value='';
+  pintar();
+}
+function borrarUno(i){ posts.splice(i,1); localStorage.setItem('libreio', JSON.stringify(posts)); pintar(); }
+function borrarTodo(){ if(confirm('¿Borrar TODO para siempre? Nadie más
