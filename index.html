@@ -3,56 +3,427 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>LIBRE IO TODO - Listo</title>
+<meta name="theme-color" content="#140f2d">
+<title>LIBRE IO | Navegador & Estudio Expandible</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
-body{background:#0b081a;color:#fff;padding:10px;display:flex;justify-content:center}
-.c{width:100%;max-width:480px;display:flex;flex-direction:column;gap:10px}
-.top{background:#140f2d;color:#FFD700;padding:14px;border-radius:18px;text-align:center;border:1.5px solid #FFD700}
-.top h1{font-size:19px}
-.tabs{display:flex;gap:5px;overflow-x:auto;padding-bottom:3px}
-.tabs button{flex:0 0 auto;padding:8px 11px;border-radius:999px;border:1px solid #FFD700;background:#1a153a;color:#FFD700;font-weight:700;font-size:11px;cursor:pointer}
-.tabs button.on{background:#FFD700;color:#140f2d}
-.card{background:#1a153a;border:1px solid rgba(255,215,0,.35);border-radius:18px;padding:13px;display:flex;flex-direction:column;gap:9px}
-.card h3{color:#FFD700;font-size:14px}
-input,textarea{width:100%;padding:10px;border-radius:12px;border:1px solid rgba(255,215,0,.4);background:#0b081a;color:#fff;outline:none;font-size:14px}
-textarea{min-height:60px}
-.btn{width:100%;padding:11px;border-radius:999px;border:0;background:linear-gradient(135deg,#FFD700,#f5a623);color:#140f2d;font-weight:900;cursor:pointer;font-size:13px}
-.btn2{background:transparent;border:1.5px solid #FFD700;color:#FFD700}
-.post{background:#fff;color:#140f2d;border-radius:14px;padding:11px;display:flex;flex-direction:column;gap:7px}
-.post img,.post video{width:100%;border-radius:10px}
-audio{width:100%}
-.small{font-size:11px;color:#888;display:flex;justify-content:space-between}
-.log{background:#070512;border-radius:12px;padding:9px;font-family:monospace;font-size:11px;max-height:120px;overflow:auto}
-.h{display:none}
-.row{display:flex;gap:7px}
-.key{background:#000;padding:9px;border-radius:10px;color:#00f5d4;font-family:monospace;font-size:11px;word-break:break-all}
+  :root {
+    --bg: #0b081a;
+    --panel: #1a153a;
+    --purple: #302b63;
+    --gold: #FFD700;
+    --cyan: #00f5d4;
+    --danger: #ff3b5c;
+    --text: #f4f1ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+  body { background: var(--bg); color: var(--text); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+
+  /* Barra Superior de Navegador Real */
+  .browser-bar {
+    background: linear-gradient(90deg, #140f2d, var(--purple));
+    border-bottom: 2px solid var(--gold);
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 20;
+  }
+  .top-row { display: flex; align-items: center; gap: 6px; }
+  .brand { font-weight: 900; color: var(--gold); font-size: 14px; letter-spacing: 1px; white-space: nowrap; }
+  .url-box {
+    flex: 1;
+    display: flex;
+    background: #070512;
+    border: 1px solid var(--gold);
+    border-radius: 999px;
+    padding: 4px 10px;
+    align-items: center;
+  }
+  .url-box input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 13px;
+    outline: none;
+    padding: 4px;
+  }
+  .icon-btn {
+    background: var(--gold);
+    color: #140f2d;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .icon-btn.sec { background: transparent; border: 1px solid var(--gold); color: var(--gold); }
+
+  /* Pestañas del Espacio de Trabajo */
+  .workspace-tabs { display: flex; gap: 6px; overflow-x: auto; }
+  .w-tab {
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,215,0,0.4);
+    background: rgba(11,8,26,0.7);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .w-tab.active { background: var(--gold); color: #140f2d; }
+
+  /* Área Principal Dinámica */
+  .viewport { flex: 1; position: relative; width: 100%; height: 100%; overflow: hidden; }
+  .view { width: 100%; height: 100%; display: none; flex-direction: column; overflow-y: auto; }
+  .view.active { display: flex; }
+
+  /* Vista 1: Visor Web Interno */
+  .iframe-container { flex: 1; display: flex; flex-direction: column; background: #fff; position: relative; }
+  iframe { width: 100%; height: 100%; border: none; flex: 1; }
+  .web-notice {
+    background: #140f2d;
+    color: var(--cyan);
+    font-size: 11px;
+    padding: 6px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,215,0,0.3);
+  }
+  .web-notice button {
+    background: var(--gold);
+    color: #140f2d;
+    border: none;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 10px;
+    cursor: pointer;
+  }
+
+  /* Vista 2: Estudio de Rediseño en Vivo */
+  .studio-grid { display: flex; flex-direction: column; height: 100%; padding: 10px; gap: 10px; }
+  .code-area {
+    flex: 1;
+    background: #070512;
+    color: var(--cyan);
+    border: 1px solid var(--gold);
+    border-radius: 14px;
+    padding: 12px;
+    font-family: monospace;
+    font-size: 12px;
+    resize: none;
+    outline: none;
+  }
+  .studio-controls { display: flex; gap: 8px; }
+  .btn-pill {
+    flex: 1;
+    padding: 10px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(135deg, var(--gold), #f5a623);
+    color: #140f2d;
+    font-weight: 900;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .btn-pill.outline { background: transparent; border: 1.5px solid var(--gold); color: var(--gold); }
+
+  /* Vista 3: Escritorio Expandible de Apps */
+  .desktop-grid {
+    padding: 16px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 14px;
+    align-content: start;
+  }
+  .app-icon {
+    background: rgba(26, 21, 58, 0.9);
+    border: 1.5px solid rgba(255, 215, 0, 0.4);
+    border-radius: 20px;
+    padding: 14px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .app-icon:active { transform: scale(0.95); }
+  .app-emoji { font-size: 28px; }
+  .app-name { font-size: 11px; font-weight: 700; color: var(--gold); word-break: break-word; }
+
+  /* Modal / Formulario para expandir apps */
+  .add-box {
+    margin: 16px;
+    padding: 14px;
+    background: var(--panel);
+    border: 1px solid var(--gold);
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .add-box input {
+    padding: 9px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,215,0,0.4);
+    background: #070512;
+    color: #fff;
+    font-size: 13px;
+  }
+
+  /* Vista 4: Escudo & Herramientas Rápidas */
+  .tools-pad { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .tool-card { background: var(--panel); border: 1px solid rgba(255,215,0,0.35); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .tool-card h4 { color: var(--gold); font-size: 14px; }
+  .console-out { background: #070512; padding: 10px; border-radius: 12px; font-family: monospace; font-size: 11px; color: var(--cyan); word-break: break-all; }
 </style>
 </head>
 <body>
-<div class="c">
-<div class="top"><h1>🕊️ LIBRE IO TODO</h1><div style="font-size:11px">Mercedes Sandoval Mora • 1 Archivo • Listo</div><div id="keyTop" style="font-size:10px;color:#00f5d4;margin-top:4px">Clave: genera tu clave cuántica en 🔑</div></div>
-<div class="tabs"><button class="on" id="b0" onclick="T(0)">⚛️ IO</button><button id="b1" onclick="T(1)">MURO</button><button id="b2" onclick="T(2)">FOTOS</button><button id="b3" onclick="T(3)">VIDEOS</button><button id="b4" onclick="T(4)">MÚSICA</button><button id="b5" onclick="T(5)">CHAT</button><button id="b6" onclick="T(6)">TIENDA</button><button id="b7" onclick="T(7)">🛡️ ESCUDO</button><button id="b8" onclick="T(8)">🔑 CLAVES</button><button id="b9" onclick="T(9)">🧬 HASH</button><button id="b10" onclick="T(10)">📍 GPS</button><button id="b11" onclick="T(11)">📝 NOTAS</button><button id="b12" onclick="T(12)">📟 LOG</button><button id="b13" onclick="T(13)">⚙️</button></div>
 
-<div id="v0" class="card"><h3>⚛️ IO MÓVIL CUÁNTICO</h3><input id="q" value="https://google.com"><button class="btn" onclick="Q()">NAVEGAR CUÁNTICO</button></div>
-<div id="v1" class="card h"><h3>MURO</h3><textarea id="txt" placeholder="Escribe..."></textarea><input type="file" id="file" accept="image/*,video/*,audio/*"><button class="btn" onclick="post()">PUBLICAR</button><div id="muro"></div></div>
-<div id="v2" class="card h"><h3>FOTOS</h3><input type="file" accept="image/*" onchange="upFoto(event)"><div id="gal"></div></div>
-<div id="v3" class="card h"><h3>VIDEOS</h3><input type="file" accept="video/*" onchange="upVideo(event)"><div id="lv"></div></div>
-<div id="v4" class="card h"><h3>MÚSICA</h3><div id="now">🎵 Sin canción</div><audio id="aud" controls></audio><div class="row"><button class="btn" onclick="prevS()">⏮️</button><button class="btn" onclick="nextS()">⏭️</button></div><input type="file" accept="audio/*" onchange="upMus(event)"><div id="lm"></div></div>
-<div id="v5" class="card h"><h3>CHAT</h3><div id="chatBox" class="log" style="max-height:200px"></div><input id="chatTxt" placeholder="Mensaje..." onkeydown="if(event.key==='Enter')sendChat()"><button class="btn" onclick="sendChat()">ENVIAR</button></div>
-<div id="v6" class="card h"><h3>TIENDA</h3><input id="pNom" placeholder="Nombre producto"><input id="pPre" placeholder="Precio" type="number"><input type="file" id="pImg" accept="image/*"><button class="btn" onclick="addProd()">+ AGREGAR PRODUCTO</button><div id="tienda"></div></div>
-<div id="v7" class="card h"><h3>🛡️ ESCUDO 0-1-0</h3><div id="radar" style="text-align:center;font-size:28px;color:#FFD700">0</div><button class="btn" onclick="sweep()">⚡ BARRIDO 0→1→0</button><input id="url2" placeholder="Pega enlace sospechoso"><button class="btn btn2" onclick="auditUrl()">🔍 AUDITAR ENLACE</button><div id="escRes" class="key" style="display:none"></div></div>
-<div id="v8" class="card h"><h3>🔑 CLAVES CUÁNTICAS</h3><div class="key" id="keyBox">Pulsa GENERAR</div><div class="row"><button class="btn" onclick="genKey()">GENERAR CLAVE</button><button class="btn btn2" onclick="copyKey()">COPIAR</button></div><button class="btn" onclick="usarKey()">USAR COMO MI CLAVE MAESTRA</button></div>
-<div id="v9" class="card h"><h3>🧬 HASH SHA-256</h3><input type="file" onchange="hashF(event)"><div id="hashRes" class="key" style="display:none"></div></div>
-<div id="v10" class="card h"><h3>📍 GPS & RED</h3><button class="btn" onclick="gps()">🛰️ GPS</button><button class="btn btn2" onclick="red()">📡 RED</button><div id="gpsRes" class="key" style="display:none"></div></div>
-<div id="v11" class="card h"><h3>📝 NOTAS</h3><textarea id="nota" placeholder="Notas..." oninput="saveNota()"></textarea><button class="btn btn2" onclick="clearNota()">BORRAR NOTA</button></div>
-<div id="v12" class="card h"><h3>📟 CONSOLA</h3><div id="log" class="log"><div>[0] LIBRE IO TODO listo para usar</div></div><button class="btn btn2" onclick="document.getElementById('log').innerHTML=''">LIMPIAR</button></div>
-<div id="v13" class="card h"><h3>⚙️ AJUSTES</h3><div id="cont" style="font-size:12px"></div><button class="btn" onclick="exportar()">⬇️ EXPORTAR CON CLAVE</button><button class="btn btn2" onclick="document.getElementById('imp').click()">⬆️ IMPORTAR</button><input type="file" id="imp" style="display:none" onchange="impF(event)"><button class="btn" style="background:#c00;color:#fff" onclick="borrarTodo()">BORRAR TODO</button></div>
-</div>
+  <!-- BARRA SUPERIOR DE NAVEGACIÓN REAL -->
+  <header class="browser-bar">
+    <div class="top-row">
+      <div class="brand">⚛️ LIBRE IO</div>
+      <div class="url-box">
+        <input type="text" id="addressBar" value="https://es.m.wikipedia.org" placeholder="Escribe URL o búsqueda..." onkeydown="if(event.key==='Enter') navigateInternal()">
+      </div>
+      <button class="icon-btn" onclick="navigateInternal()" title="Ir">➔</button>
+      <button class="icon-btn sec" onclick="openExternal()" title="Abrir fuera si bloquea iframe">↗</button>
+    </div>
+
+    <div class="workspace-tabs">
+      <button class="w-tab active" id="tab-desk" onclick="switchView('desk')">🚀 Escritorio Expandible</button>
+      <button class="w-tab" id="tab-web" onclick="switchView('web')">🌐 Visor Web Interno</button>
+      <button class="w-tab" id="tab-studio" onclick="switchView('studio')">🛠️ Estudio Rediseñable</button>
+      <button class="w-tab" id="tab-shield" onclick="switchView('shield')">🛡️ Escudo & Hash</button>
+    </div>
+  </header>
+
+  <!-- ÁREA DE TRABAJO INTERACTIVA -->
+  <main class="viewport">
+
+    <!-- 1. ESCRITORIO EXPANDIBLE -->
+    <section id="view-desk" class="view active">
+      <div class="desktop-grid" id="appGrid"></div>
+
+      <div class="add-box">
+        <div style="font-size:12px;font-weight:800;color:var(--gold)">➕ Expandir Escritorio (Agregar Web o Herramienta)</div>
+        <input type="text" id="newAppName" placeholder="Nombre (ej. Mi Laboratorio, Wikipedia, Buscador)">
+        <input type="text" id="newAppUrl" placeholder="URL (ej. https://es.m.wikipedia.org)">
+        <input type="text" id="newAppIcon" placeholder="Ícono Emoji (ej. 🔮, 📚, 🎮)" maxlength="4">
+        <button class="btn-pill" onclick="addCustomApp()">GUARDAR EN MI ESCRITORIO</button>
+      </div>
+    </section>
+
+    <!-- 2. VISOR WEB INTERNO -->
+    <section id="view-web" class="view">
+      <div class="web-notice">
+        <span id="shieldStatus">🛡️ Escudo Activo: Enlace verificado</span>
+        <button onclick="openExternal()">Abrir en pestaña externa ↗</button>
+      </div>
+      <div class="iframe-container" id="frameWrapper">
+        <iframe id="webFrame" src="https://es.m.wikipedia.org" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+      </div>
+    </section>
+
+    <!-- 3. ESTUDIO DE REDISEÑO EN VIVO -->
+    <section id="view-studio" class="view">
+      <div class="studio-grid">
+        <div style="font-size:12px;color:var(--gold);font-weight:700">
+          ✏️ Escribe o modifica código HTML/CSS/JS y ejecútalo dentro del visor:
+        </div>
+        <textarea id="liveCode" class="code-area"><!DOCTYPE html>
+<html>
+<body style="background:#140f2d;color:#FFD700;font-family:sans-serif;text-align:center;padding:30px;">
+  <h1>✨ Mi Módulo Creado en Vivo</h1>
+  <p style="color:#00f5d4;">Puedes editar este código y pulsar "Ejecutar en Visor" para crear tus propias herramientas.</p>
+  <button onclick="alert('¡Funcionando dentro de LIBRE IO!')" style="padding:12px 24px;border-radius:999px;border:none;background:#FFD700;color:#140f2d;font-weight:bold;margin-top:20px;">
+    Probar Interacción
+  </button>
+</body>
+</html></textarea>
+        <div class="studio-controls">
+          <button class="btn-pill" onclick="runLiveCode()">▶ EJECUTAR EN VISOR</button>
+          <button class="btn-pill outline" onclick="downloadCustomHtml()">⬇ DESCARGAR .HTML</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ESCUDO & CRIPTOGRAFÍA -->
+    <section id="view-shield" class="view">
+      <div class="tools-pad">
+        <div class="tool-card">
+          <h4>🧬 Extractor SHA-256 de Archivos</h4>
+          <input type="file" onchange="calcHash(event)" style="color:#fff;font-size:12px">
+          <div class="console-out" id="hashOut">Selecciona un archivo para ver su ADN digital...</div>
+        </div>
+        <div class="tool-card">
+          <h4>🔑 Generador de Claves de Sesión</h4>
+          <button class="btn-pill" onclick="makePass()">GENERAR CLAVE SEGURA</button>
+          <div class="console-out" id="passOut">Pulsa generar...</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
 <script>
-let S=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch{return d}},G=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-let posts=S('p',[]),chats=S('c',[]),fotos=S('f',[]),videos=S('v',[]),musica=S('m',[]),prods=S('t',[]),clave=localStorage.getItem('clave')||'';
-let cur=-1;
-function T(n){for(let i=0;i<=13;i++){document.getElementById('v'+i).classList.toggle('h',i!==n);document.getElementById('b'+i).classList.toggle('on',i===n);}pintar();}
-function log(t){let d=document.createElement('div');d.textContent='['+new Date().toLocaleTimeString()+'] '+t;document.getElementById('log').appendChild(d);}
-function Q(){let u=document.getElementById('q').value.trim();if(!u)return;
+  // Aplicaciones iniciales en el escritorio expandible
+  const defaultApps = [
+    { name: 'Wikipedia', url: 'https://es.m.wikipedia.org', icon: '📚' },
+    { name: 'Buscador Lite', url: 'https://lite.duckduckgo.com/lite/', icon: '🔍' },
+    { name: 'Estudio Código', action: 'studio', icon: '🛠️' },
+    { name: 'Escudo SHA-256', action: 'shield', icon: '🛡️' },
+    { name: 'OpenStreetMap', url: 'https://www.openstreetmap.org', icon: '🗺️' },
+    { name: 'Archivo Internet', url: 'https://archive.org', icon: '🏛️' }
+  ];
+
+  let myApps = JSON.parse(localStorage.getItem('libre_io_apps') || 'null') || defaultApps;
+
+  function renderDesktop() {
+    const grid = document.getElementById('appGrid');
+    grid.innerHTML = '';
+    myApps.forEach((app, idx) => {
+      const div = document.createElement('div');
+      div.className = 'app-icon';
+      div.innerHTML = `<div class="app-emoji">${app.icon || '🌐'}</div><div class="app-name">${app.name}</div>`;
+      div.onclick = () => {
+        if (app.action) {
+          switchView(app.action);
+        } else {
+          document.getElementById('addressBar').value = app.url;
+          navigateInternal();
+        }
+      };
+      // Mantener presionado o doble clic para borrar apps personalizadas
+      div.oncontextmenu = (e) => {
+        e.preventDefault();
+        if (confirm(`¿Eliminar "${app.name}" del escritorio?`)) {
+          myApps.splice(idx, 1);
+          localStorage.setItem('libre_io_apps', JSON.stringify(myApps));
+          renderDesktop();
+        }
+      };
+      grid.appendChild(div);
+    });
+  }
+
+  function addCustomApp() {
+    const name = document.getElementById('newAppName').value.trim();
+    let url = document.getElementById('newAppUrl').value.trim();
+    const icon = document.getElementById('newAppIcon').value.trim() || '🚀';
+
+    if (!name || !url) {
+      alert('Escribe un nombre y una dirección web.');
+      return;
+    }
+    if (!url.startsWith('http://') && !url.startsWith('https://')) {
+      url = 'https://' + url;
+    }
+
+    myApps.push({ name, url, icon });
+    localStorage.setItem('libre_io_apps', JSON.stringify(myApps));
+    document.getElementById('newAppName').value = '';
+    document.getElementById('newAppUrl').value = '';
+    document.getElementById('newAppIcon').value = '';
+    renderDesktop();
+  }
+
+  function switchView(viewName) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.querySelectorAll('.w-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('view-' + viewName).classList.add('active');
+    document.getElementById('tab-' + viewName).classList.add('active');
+  }
+
+  function formatInputUrl(raw) {
+    let u = raw.trim();
+    if (!u) return 'https://lite.duckduckgo.com/lite/';
+    if (!u.startsWith('http://') && !u.startsWith('https://')) {
+      if (u.includes('.') && !u.includes(' ')) {
+        u = 'https://' + u;
+      } else {
+        u = 'https://lite.duckduckgo.com/lite/?q=' + encodeURIComponent(u);
+      }
+    }
+    return u;
+  }
+
+  // Navegación interna real dentro del iframe con auditoría previa
+  function navigateInternal() {
+    const raw = document.getElementById('addressBar').value;
+    const finalUrl = formatInputUrl(raw);
+    document.getElementById('addressBar').value = finalUrl;
+
+    // Auditoría rápida
+    const status = document.getElementById('shieldStatus');
+    if (finalUrl.startsWith('http://') || /(\d{1,3}\.){3}\d{1,3}/.test(finalUrl)) {
+      status.textContent = '⚠️ Alerta: Conexión sin cifrar o IP directa';
+      status.style.color = '#ff3b5c';
+    } else {
+      status.textContent = '🛡️ Escudo Activo: Enlace HTTPS verificado';
+      status.style.color = '#00f5d4';
+    }
+
+    const frame = document.getElementById('webFrame');
+    frame.removeAttribute('srcdoc');
+    frame.src = finalUrl;
+    switchView('web');
+  }
+
+  function openExternal() {
+    const finalUrl = formatInputUrl(document.getElementById('addressBar').value);
+    window.open(finalUrl, '_blank', 'noopener,noreferrer');
+  }
+
+  // Ejecutar código del Estudio en Vivo dentro del visor interno
+  function runLiveCode() {
+    const code = document.getElementById('liveCode').value;
+    const frame = document.getElementById('webFrame');
+    frame.srcdoc = code;
+    document.getElementById('shieldStatus').textContent = '🛠️ Modo Estudio: Ejecutando código propio en vivo';
+    document.getElementById('shieldStatus').style.color = '#FFD700';
+    switchView('web');
+  }
+
+  function downloadCustomHtml() {
+    const code = document.getElementById('liveCode').value;
+    const blob = new Blob([code], { type: 'text/html' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'modulo-libre-io.html';
+    a.click();
+  }
+
+  // Herramientas de Escudo
+  async function calcHash(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const buf = await file.arrayBuffer();
+    const hashBuf = await crypto.subtle.digest('SHA-256', buf);
+    const hex = Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    document.getElementById('hashOut').innerHTML = `<strong>Archivo:</strong> ${file.name}<br><strong>SHA-256:</strong> ${hex}`;
+  }
+
+  function makePass() {
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%&*!+=';
+    let p = '';
+    for (let i = 0; i < 20; i++) p += chars[Math.floor(Math.random() * chars.length)];
+    document.getElementById('passOut').textContent = p;
+  }
+
+  renderDesktop();
+</script>
+</body>
+</html>
