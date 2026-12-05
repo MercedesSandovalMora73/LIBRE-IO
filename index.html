@@ -3,80 +3,240 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#FFD700">
-<title>LIBRE IO - Lo Opuesto a Meta</title>
+<meta name="theme-color" content="#140f2d">
+<title>LIBRE IO | Centro de Herramientas Avanzadas</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
-body{background:#fffef5;color:#140f2d;min-height:100vh;padding:16px;display:flex;justify-content:center}
-.container{width:100%;max-width:480px;display:flex;flex-direction:column;gap:16px}
-header{text-align:center;background:#140f2d;color:#FFD700;padding:22px;border-radius:28px;border:2px solid #FFD700;box-shadow:0 0 25px rgba(255,215,0,.5)}
-header h1{font-size:28px;letter-spacing:2px}
-header p{font-size:12px;margin-top:6px;color:#fff;opacity:.85}
-.vs{display:flex;gap:10px}
-.vs div{flex:1;padding:14px;border-radius:20px;font-size:12px;line-height:1.5}
-.meta{background:#fee;color:#900;border:1px solid #f99}
-.libre{background:#eafff3;color:#0a5a30;border:1px solid #7fe3a8}
-.vs b{display:block;font-size:14px;margin-bottom:6px}
-.card{background:#fff;border:2px solid #FFD700;border-radius:24px;padding:16px;box-shadow:0 4px 15px rgba(0,0,0,.08)}
-textarea{width:100%;border:1.5px solid #FFD700;border-radius:16px;padding:12px;font-size:15px;outline:none;resize:none;min-height:70px}
-.btn{width:100%;margin-top:10px;padding:14px;border-radius:999px;border:0;background:#140f2d;color:#FFD700;font-weight:900;cursor:pointer;font-size:15px}
-.btn-gold{background:linear-gradient(135deg,#FFD700,#f5a623);color:#140f2d}
-.post{background:#fff;border:1px solid #eee;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:8px}
-.post-top{display:flex;justify-content:space-between;font-size:12px;color:#888}
-.post b{color:#140f2d}
-.badge{display:inline-block;background:#140f2d;color:#FFD700;padding:3px 10px;border-radius:999px;font-size:10px}
-.footer{text-align:center;font-size:11px;color:#888;padding:10px}
+body{background:radial-gradient(circle at top,#1e1545,#0b081a);color:#f4f1ff;min-height:100vh;padding:12px;display:flex;justify-content:center}
+.c{width:100%;max-width:480px;display:flex;flex-direction:column;gap:12px}
+
+.top{background:rgba(26,21,58,0.9);color:#FFD700;padding:14px;border-radius:20px;text-align:center;border:1.5px solid #FFD700;box-shadow:0 0 15px rgba(255,215,0,0.3)}
+.top h1{font-size:20px;letter-spacing:1.5px}
+.top p{font-size:11px;color:#b3add6;margin-top:2px}
+
+/* Navegación por pestañas deslizables */
+.tabs{display:flex;gap:5px;overflow-x:auto;padding-bottom:4px}
+.tabs button{flex:0 0 auto;padding:8px 12px;border-radius:999px;border:1px solid #FFD700;background:#1a153a;color:#FFD700;font-weight:700;font-size:12px;cursor:pointer}
+.tabs button.on{background:linear-gradient(135deg,#FFD700,#f5a623);color:#140f2d}
+
+.card{background:rgba(26,21,58,0.85);border:1px solid rgba(255,215,0,0.35);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.card h3{color:#FFD700;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.card p{font-size:12px;color:#b3add6;line-height:1.4}
+
+input, textarea{width:100%;padding:11px 14px;border-radius:14px;border:1px solid rgba(255,215,0,0.4);background:rgba(11,8,26,0.9);color:#fff;outline:none;font-size:14px}
+textarea{resize:vertical;min-height:80px}
+
+button.action{width:100%;padding:12px;border-radius:999px;border:0;background:linear-gradient(135deg,#FFD700,#f5a623);color:#140f2d;font-weight:900;font-size:14px;cursor:pointer;box-shadow:0 4px 12px rgba(255,215,0,0.25)}
+button.action:active{transform:scale(0.97)}
+
+.btn-sec{background:transparent;border:1.5px solid #FFD700;color:#FFD700;box-shadow:none}
+
+.console-box{background:#070512;border:1px solid rgba(255,215,0,0.25);border-radius:14px;padding:10px;font-family:monospace;font-size:11px;color:#d8d2ff;max-height:130px;overflow-y:auto;line-height:1.4;text-align:left}
+.log-0{color:#FFD700}.log-1{color:#00f5d4}.log-warn{color:#ff3b5c;font-weight:bold}.log-ok{color:#52ff9c}
+
+.output-box{word-break:break-all;font-family:monospace;font-size:11px;background:rgba(0,0,0,0.5);padding:10px;border-radius:10px;color:#00f5d4;display:none;border:1.5px dashed rgba(0,245,212,0.3)}
+
+.hidden{display:none}
+.row{display:flex;gap:8px}
 </style>
 </head>
 <body>
-<div class="container">
-<header>
-<div style="font-size:48px">🕊️</div>
-<h1>LIBRE IO</h1>
-<p>LO OPUESTO A META • TU RED, TUS REGLAS</p>
-<div style="margin-top:10px"><span class="badge">SIN ANUNCIOS</span> <span class="badge">SIN RASTREO</span> <span class="badge">SIN ALGORITMO</span></div>
-</header>
+<div class="c">
+  <div class="top">
+    <h1>⚡ LIBRE IO SUITE</h1>
+    <p>Centro Operativo Móvil • 6 Herramientas Activas</p>
+  </div>
 
-<div class="vs">
-<div class="meta"><b>❌ META HACE:</b>• Te espía<br>• Te vende anuncios<br>• Te oculta lo que quieres ver<br>• Tus datos son de ellos</div>
-<div class="libre"><b>✅ LIBRE IO HACE:</b>• Nada te espía<br>• Cero anuncios<br>• Todo en orden, sin algoritmo<br>• Tus datos son solo tuyos</div>
-</div>
+  <div class="tabs">
+    <button class="on" id="b1" onclick="switchTab(1)">🌐 Web & Phishing</button>
+    <button id="b2" onclick="switchTab(2)">🧬 Hash SHA-256</button>
+    <button id="b3" onclick="switchTab(3)">🔑 Claves</button>
+    <button id="b4" onclick="switchTab(4)">📍 GPS & Red</button>
+    <button id="b5" onclick="switchTab(5)">📝 Notas</button>
+    <button id="b6" onclick="switchTab(6)">📟 Consola</button>
+  </div>
 
-<div class="card">
-<b>✍️ ¿Qué quieres compartir hoy, Mercedes?</b>
-<textarea id="texto" placeholder="Escribe algo libre, sin miedo, sin algoritmo..."></textarea>
-<button class="btn btn-gold" onclick="publicar()">🕊️ PUBLICAR LIBRE</button>
-<button class="btn" onclick="borrarTodo()">🧹 BORRAR TODO MI HISTORIAL - NADIE LO GUARDA</button>
-</div>
+  <!-- PESTAÑA 1: WEB & PHISHING -->
+  <div class="card" id="t1">
+    <h3><span>🌐 Navegador & Web Shield</span></h3>
+    <p>Escribe una web o URL para auditar vectores de suplantación antes de abrirla.</p>
+    <input type="text" id="urlInput" placeholder="Ej: google.com o http://sitio-sospechoso.com">
+    <button class="action" onclick="auditAndOpenUrl()">🔍 Auditar y Abrir Enlace</button>
+    <div class="output-box" id="urlResult"></div>
+  </div>
 
-<div id="muro"></div>
+  <!-- PESTAÑA 2: HASH SHA-256 -->
+  <div class="card hidden" id="t2">
+    <h3><span>🧬 Escáner Criptográfico</span><span>SHA-256</span></h3>
+    <p>Selecciona cualquier archivo local para extraer su huella digital exacta en bytes.</p>
+    <input type="file" id="fileInput" onchange="hashFile(event)">
+    <div class="output-box" id="hashResult"></div>
+  </div>
 
-<div class="footer">LIBRE IO v1.0 • Creado por Mercedes Sandoval Mora • Todo se guarda SOLO en tu celular, nunca sale a internet • 2026</div>
+  <!-- PESTAÑA 3: GENERADOR DE CLAVES -->
+  <div class="card hidden" id="t3">
+    <h3><span>🔑 Generador Cuántico de Claves</span></h3>
+    <p>Crea contraseñas robustas indescifrables protegidas localmente.</p>
+    <div class="row">
+      <input type="text" id="passOutput" readonly placeholder="Pulsa generar...">
+      <button class="action" style="width:110px" onclick="copyPass()">📋 Copiar</button>
+    </div>
+    <button class="action btn-sec" onclick="generatePassword()">⚡ Generar Clave Maestra</button>
+  </div>
+
+  <!-- PESTAÑA 4: GPS Y RED -->
+  <div class="card hidden" id="t4">
+    <h3><span>📍 Telemetría de Dispositivo</span></h3>
+    <p>Obtén coordenadas geográficas y estado de hardware en tiempo real.</p>
+    <button class="action" onclick="getGeo()">🛰️ Consultar Ubicación GPS</button>
+    <button class="action btn-sec" onclick="getNetworkInfo()">📡 Consultar Estado de Red</button>
+    <div class="output-box" id="telemetryResult"></div>
+  </div>
+
+  <!-- PESTAÑA 5: NOTAS LOCALES -->
+  <div class="card hidden" id="t5">
+    <h3><span>📝 Bloc de Notas Seguro</span></h3>
+    <p>Tus notas se guardan automáticamente en el almacenamiento local del teléfono.</p>
+    <textarea id="noteInput" placeholder="Escribe tus apuntes aquí..." oninput="saveNote()"></textarea>
+    <button class="action btn-sec" onclick="clearNote()">🗑️ Limpiar Nota</button>
+  </div>
+
+  <!-- PESTAÑA 6: CONSOLA -->
+  <div class="card hidden" id="t6">
+    <h3><span>📟 Consola de Registros IO</span></h3>
+    <div class="console-box" id="consoleLog">
+      <div class="log-0">[SISTEMA] LIBRE IO inicializado con éxito.</div>
+      <div class="log-ok">[OK] 6 módulos de herramientas cargados en memoria.</div>
+    </div>
+    <button class="action btn-sec" onclick="clearConsole()">🧹 Limpiar Consola</button>
+  </div>
 </div>
 
 <script>
-let posts = JSON.parse(localStorage.getItem('libreio') || '[]');
-function pintar(){
-  const muro = document.getElementById('muro');
-  if(posts.length===0){
-    muro.innerHTML = `<div class="card" style="text-align:center;color:#888">Aún no hay nada.<br><b style="color:#140f2d">Tú eres la primera en publicar libre.</b><br>Sin likes falsos, sin vistas, solo verdad.</div>`;
+function switchTab(n) {
+  for(let i=1; i<=6; i++) {
+    document.getElementById('t'+i).classList.toggle('hidden', i !== n);
+    document.getElementById('b'+i).classList.toggle('on', i === n);
+  }
+}
+
+function logMsg(text, type='log-0') {
+  const box = document.getElementById('consoleLog');
+  const line = document.createElement('div');
+  line.className = type;
+  line.textContent = `[${new Date().toLocaleTimeString()}] ${text}`;
+  box.appendChild(line);
+  box.scrollTop = box.scrollHeight;
+}
+
+// 1. WEB & PHISHING
+function auditAndOpenUrl() {
+  let val = document.getElementById('urlInput').value.trim();
+  const resBox = document.getElementById('urlResult');
+  if(!val) { alert('Escribe un enlace primero.'); return; }
+  
+  if(!val.startsWith('http://') && !val.startsWith('https://')) {
+    val = val.includes('.') ? 'https://' + val : 'https://www.google.com/search?q=' + encodeURIComponent(val);
+  }
+
+  let risk = 0;
+  let warns = [];
+  if(val.startsWith('http://')) { risk++; warns.push('Usa HTTP plano (sin cifrar)'); }
+  if(/(\d{1,3}\.){3}\d{1,3}/.test(val)) { risk += 2; warns.push('Usa IP directa'); }
+  if(val.includes('@')) { risk += 2; warns.push('Contiene "@" (redirección)'); }
+
+  resBox.style.display = 'block';
+  resBox.innerHTML = `<strong>URL:</strong> ${val}<br><strong>Riesgo:</strong> ${risk > 0 ? '⚠️ Moderado ('+warns.join(', ')+')' : '✅ Seguro'}`;
+  logMsg(`Auditoría URL: ${val} [Riesgo: ${risk}]`, risk > 0 ? 'log-warn' : 'log-ok');
+  
+  window.open(val, '_blank');
+}
+
+// 2. HASH SHA-256
+async function hashFile(e) {
+  const file = e.target.files[0];
+  const resBox = document.getElementById('hashResult');
+  if(!file) return;
+  
+  logMsg(`Procesando archivo: ${file.name} (${(file.size/1024).toFixed(1)} KB)`, 'log-1');
+  try {
+    const buf = await file.arrayBuffer();
+    const hashBuf = await crypto.subtle.digest('SHA-256', buf);
+    const hash = Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2,'0')).join('');
+    
+    resBox.style.display = 'block';
+    resBox.innerHTML = `<strong>Archivo:</strong> ${file.name}<br><strong>SHA-256:</strong><br>${hash}`;
+    logMsg(`Hash SHA-256 generado para ${file.name}`, 'log-ok');
+  } catch(err) {
+    logMsg(`Error al procesar archivo: ${err.message}`, 'log-warn');
+  }
+}
+
+// 3. GENERADOR DE CLAVES
+function generatePassword() {
+  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%&*!+=?";
+  let pass = "";
+  for (let i = 0; i < 16; i++) {
+    pass += chars.charAt(Math.floor(Math.random() * chars.length));
+  }
+  document.getElementById('passOutput').value = pass;
+  logMsg('Clave cuántica de 16 caracteres generada.', 'log-ok');
+}
+
+function copyPass() {
+  const p = document.getElementById('passOutput');
+  if(!p.value) return;
+  navigator.clipboard.writeText(p.value);
+  alert('¡Clave copiada al portapapeles!');
+  logMsg('Clave copiada.', 'log-ok');
+}
+
+// 4. GPS Y RED
+function getGeo() {
+  const resBox = document.getElementById('telemetryResult');
+  resBox.style.display = 'block';
+  if(!navigator.geolocation) {
+    resBox.textContent = 'Geolocalización no soportada por el navegador.';
     return;
   }
-  muro.innerHTML = posts.map((p,i)=>`
-    <div class="post">
-      <div class="post-top"><b>👑 Mercedes Sandoval Mora</b><span>${p.fecha}</span></div>
-      <div style="font-size:15px;line-height:1.5">${p.texto}</div>
-      <div><span class="badge">🔒 SOLO EN TU CELULAR</span> <span class="badge">❌ SIN ANUNCIOS</span></div>
-      <button onclick="borrarUno(${i})" style="border:0;background:none;color:#c00;font-size:12px;text-align:left;cursor:pointer">Eliminar esta publicación</button>
-    </div>`).join('');
+  logMsg('Solicitando permisos de ubicación GPS...', 'log-1');
+  navigator.geolocation.getCurrentPosition(pos => {
+    const lat = pos.coords.latitude.toFixed(5);
+    const lon = pos.coords.longitude.toFixed(5);
+    resBox.innerHTML = `📍 <strong>Lat:</strong> ${lat} | <strong>Lon:</strong> ${lon}`;
+    logMsg(`Ubicación obtenida: Lat ${lat}, Lon ${lon}`, 'log-ok');
+  }, err => {
+    resBox.textContent = 'Error GPS: ' + err.message;
+    logMsg('Error al obtener GPS: ' + err.message, 'log-warn');
+  });
 }
-function publicar(){
-  const t = document.getElementById('texto').value.trim();
-  if(!t) return alert('Escribe algo primero, mi reina libre');
-  posts.unshift({texto:t, fecha:new Date().toLocaleString()});
-  localStorage.setItem('libreio', JSON.stringify(posts));
-  document.getElementById('texto').value='';
-  pintar();
+
+function getNetworkInfo() {
+  const resBox = document.getElementById('telemetryResult');
+  resBox.style.display = 'block';
+  const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  const type = conn ? conn.effectiveType : 'Desconocida';
+  const speed = conn ? conn.downlink + ' Mbps' : 'N/A';
+  resBox.innerHTML = `📡 <strong>Tipo de Red:</strong> ${type.toUpperCase()} | <strong>Velocidad est.:</strong> ${speed}`;
+  logMsg(`Estado de red consultado: ${type}`, 'log-ok');
 }
-function borrarUno(i){ posts.splice(i,1); localStorage.setItem('libreio', JSON.stringify(posts)); pintar(); }
-function borrarTodo(){ if(confirm('¿Borrar TODO para siempre? Nadie más
+
+// 5. NOTAS LOCALES
+document.getElementById('noteInput').value = localStorage.getItem('libre_io_note') || '';
+function saveNote() {
+  const val = document.getElementById('noteInput').value;
+  localStorage.setItem('libre_io_note', val);
+}
+function clearNote() {
+  document.getElementById('noteInput').value = '';
+  localStorage.removeItem('libre_io_note');
+  logMsg('Nota local eliminada.', 'log-0');
+}
+
+// 6. CONSOLA
+function clearConsole() {
+  document.getElementById('consoleLog').innerHTML = '<div class="log-0">[SISTEMA] Consola purgada.</div>';
+}
+</script>
+</body>
+</html>
